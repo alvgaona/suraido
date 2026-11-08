@@ -1,0 +1,37 @@
+---
+title: Fonts
+description: Three font slots, bundled fonts shipped on demand, or your own.
+---
+
+suraido has three font slots, `--deck-font` (sans), `--deck-font-mono` and `--deck-font-serif`,
+with matching `.deck-sans`, `.deck-mono` and `.deck-serif` classes. The defaults are Inter and
+JetBrains Mono, with the system serif.
+
+## Bundled fonts
+
+Pass a key and suraido self-hosts the font. Only the fonts you pick are shipped.
+
+| Key | Font | Good for |
+| --- | --- | --- |
+| `inter` | Inter (variable) | sans, the default |
+| `geist` | Geist (variable) | sans |
+| `jetbrains-mono` | JetBrains Mono (variable) | mono, the default |
+| `geist-mono` | Geist Mono (variable) | mono |
+| `geist-pixel` | Geist Pixel | display and accents |
+| `fraunces` | Fraunces (variable) | serif and display |
+
+```js
+suraido({ fonts: { sans: "geist", mono: "geist-mono" } })
+```
+
+## Your own font
+
+Load it yourself (Fontsource is easiest) and pass a `font-family` string instead of a key.
+
+```js title="astro.config.mjs"
+import "@fontsource-variable/eb-garamond";
+
+export default defineConfig({
+  integrations: [suraido({ fonts: { serif: '"EB Garamond Variable", Georgia, serif' } })],
+});
+```

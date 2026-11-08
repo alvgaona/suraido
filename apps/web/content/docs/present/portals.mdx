@@ -1,0 +1,18 @@
+---
+title: Portals
+description: Live web apps at their native resolution inside a scaled slide.
+---
+
+A slide is scaled to fit the window, which would blur an embedded app. `Portal` keeps it sharp.
+The runtime places a real iframe over the slot, outside the scaled canvas, at native resolution.
+
+```astro
+---
+import Portal from "suraido/components/Portal.astro";
+---
+<Slide title="Live demo">
+  <Portal src="https://example.com" title="The live app" caption="Running in the browser" />
+</Slide>
+```
+
+The host shows as a badge that links to the embed. `label` sets the eyebrow above the title.

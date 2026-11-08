@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
-    "export": "astro build && bun run scripts/export.ts"
+    "export": "astro build && node scripts/export.ts"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.1",

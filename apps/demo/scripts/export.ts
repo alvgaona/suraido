@@ -3,6 +3,9 @@
 // with pdf-lib. Run `astro build` first (the `export` npm script does both).
 import { chromium } from "playwright";
 import { PDFDocument } from "pdf-lib";
+import { readFile, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { extname, join, resolve } from "node:path";
 
 const dist = resolve("dist");
@@ -18,18 +21,19 @@ const TYPES: Record<string, string> = {
   ".png": "image/png",
 };
 
-const server = Bun.serve({
-  port: 0,
-  async fetch(req) {
-    let p = new URL(req.url).pathname;
-    if (p === "/") p = "/index.html";
-    if (p.endsWith("/")) p += "index.html";
-    const f = Bun.file(join(dist, p));
-    if (!(await f.exists())) return new Response("404", { status: 404 });
-    return new Response(f, { headers: { "content-type": TYPES[extname(p)] ?? "application/octet-stream" } });
-  },
+const server = createServer(async (req, res) => {
+  let p = new URL(req.url!, "http://x").pathname;
+  if (p === "/") p = "/index.html";
+  if (p.endsWith("/")) p += "index.html";
+  try {
+    const body = await readFile(join(dist, p));
+    res.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }).end(body);
+  } catch {
+    res.writeHead(404).end("404");
+  }
 });
-const base = `http://localhost:${server.port}`;
+await new Promise<void>((done) => server.listen(0, done));
+const base = `http://localhost:${(server.address() as AddressInfo).port}`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
@@ -47,7 +51,8 @@ for (let i = 1; i <= count; i++) {
   pdf.addPage([W, H]).drawImage(img, { x: 0, y: 0, width: W, height: H });
   console.log(`slide ${i}/${count}`);
 }
-await Bun.write(outPdf, await pdf.save());
+await writeFile(outPdf, await pdf.save());
 console.log(`Exported ${count} slides → ${outPdf}`);
 await browser.close();
-server.stop();
+server.closeAllConnections();
+server.close();

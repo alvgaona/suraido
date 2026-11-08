@@ -1,11 +1,12 @@
 // Component behaviour: <List> + <ListItem> render real list markup, and
 // `reveal` steps the items like fragments.
-import { afterAll, beforeAll, expect, test } from "bun:test";
-import { startHarness, waitReady, type Harness } from "./helpers/deck";
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { startHarness, waitReady, type Harness } from "./helpers/deck.ts";
 
 let h: Harness;
-beforeAll(async () => { h = await startHarness(); });
-afterAll(async () => { await h.stop(); });
+before(async () => { h = await startHarness(); });
+after(async () => { await h.stop(); });
 
 const LISTS_SLIDE = "Lists & tables";
 
@@ -18,7 +19,7 @@ const slideNumber = (page: import("playwright").Page, title: string) =>
 test("<ListItem> children render as real list items, markup intact", async () => {
   const page = await h.open({ width: 1920, height: 1080 });
   const n = await slideNumber(page, LISTS_SLIDE);
-  expect(n).toBeGreaterThan(0);
+  assert.ok(n > 0);
   await page.evaluate((i) => { location.hash = `#${i}`; }, n);
   await waitReady(page);
 
@@ -33,10 +34,10 @@ test("<ListItem> children render as real list items, markup intact", async () =>
       listStyle: getComputedStyle(ul).listStyleType,
     };
   });
-  expect(list.tag).toBe("UL");
-  expect(list.items).toBe(3);
-  expect(list.inlineMarkup).toBeGreaterThan(0);
-  expect(list.listStyle).toBe("disc");
+  assert.equal(list.tag, "UL");
+  assert.equal(list.items, 3);
+  assert.ok(list.inlineMarkup > 0);
+  assert.equal(list.listStyle, "disc");
   await page.close();
 });
 
@@ -64,17 +65,17 @@ test("<List reveal> steps its items one at a time", async () => {
 
   await page.keyboard.press("ArrowRight"); // enter the slide — nothing revealed yet
   await page.waitForTimeout(150);
-  expect(await visible()).toBe(0);
+  assert.equal(await visible(), 0);
 
   for (const expected of [1, 2, 3]) {
     await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(150);
-    expect(await visible()).toBe(expected);
+    assert.equal(await visible(), expected);
   }
 
   // Stepping back hides them again.
   await page.keyboard.press("ArrowLeft");
   await page.waitForTimeout(150);
-  expect(await visible()).toBe(2);
+  assert.equal(await visible(), 2);
   await page.close();
 });

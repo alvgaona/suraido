@@ -9,16 +9,17 @@ export. Named for the Japanese word for "slide."
 ```
 packages/suraido/   the framework — components, DeckLayout, runtime, Presenter, PDF export,
                     KaTeX <Math>, and an Astro integration.
-demo/               a suraido deck about suraido (dev playground + showcase).
-packages/create-suraido/   the `npm create suraido` scaffolder.
+packages/create-suraido/   the `pnpm create suraido` scaffolder.
+apps/demo/          a suraido deck about suraido (dev playground + showcase).
+apps/web/           the documentation site (Fumadocs on Astro).
 ```
 
 ## Create a deck
 
 ```bash
-npm create suraido@latest my-deck      # or: bun create suraido my-deck
+pnpm create suraido my-deck      # or: npm create suraido@latest my-deck
 cd my-deck
-npm run dev                            # http://localhost:4321
+pnpm dev                         # http://localhost:4321
 ```
 
 Scaffolds an Astro project wired to suraido with a starter deck. `--no-install` / `--no-git` skip the prompts.
@@ -304,17 +305,22 @@ also the deck's built-in shortcut reference, so there's no persistent hint strip
 ## Develop this repo
 
 ```bash
-bun install
-bun run dev         # serve the demo (astro dev, HMR)
-bun run build       # static build
-bun run typecheck   # astro check
-bun run export      # static build + deck.pdf (needs `bunx playwright install chromium`)
+pnpm install
+pnpm dev         # serve the demo in apps/demo (astro dev, HMR)
+pnpm build       # static build
+pnpm typecheck   # astro check
+pnpm test        # build, then the browser tests (needs `pnpm exec playwright install chromium`)
+pnpm export      # static build + deck.pdf
+pnpm docs        # the documentation site in apps/web
 ```
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org) (checked by a commit-msg hook and in CI).
+Pushing a `v*` tag publishes `suraido` and `create-suraido` to npm and writes the GitHub release notes.
 
 ## Status
 
 Early. The framework builds and runs (component library, runtime parity), is packaged as `suraido`, has CI
-(typecheck + build) and a `create-suraido` scaffolder. Next: tests, docs, and npm publish. Contributions
+(typecheck, build, browser tests), docs and a `create-suraido` scaffolder. Next: npm publish. Contributions
 welcome once the API settles.
 
 ## License

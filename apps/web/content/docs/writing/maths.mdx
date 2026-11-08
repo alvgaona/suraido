@@ -1,0 +1,41 @@
+---
+title: Maths
+description: KaTeX at build time and amsthm-style theorem environments.
+---
+
+## Math
+
+`Math` renders LaTeX with KaTeX at build time. Add `display` for a block equation.
+
+```astro
+<Math expr={"e^{i\\pi} + 1 = 0"} />
+<Math display expr={"\\int_0^1 x^2\\,dx = \\tfrac{1}{3}"} />
+```
+
+Set `math: false` in the integration to drop KaTeX. `Math` then renders the raw LaTeX.
+
+## Theorem environments
+
+`Theorem` · `Lemma` · `Corollary` · `Proposition` · `Conjecture` · `Definition` · `Example` ·
+`Remark` · `Proof`
+
+```astro
+<Definition name="Prime">
+  An integer <Math expr={"p > 1"} /> is prime when its only divisors are 1 and <Math expr={"p"} />.
+</Definition>
+
+<Theorem name="Euclid">There are infinitely many primes.</Theorem>
+
+<Proof>Suppose the primes are finite… a contradiction.</Proof>
+```
+
+They number themselves off a shared CSS counter in document order (Definition 1, Theorem 2), so
+there is no state to keep in sync. Pass `number="3.1"` to set one yourself, or `number={false}` to
+drop it. Following amsthm, theorem-like statements are set in italics and definitions upright.
+`Proof` is unboxed and closes with ∎.
+
+For an environment that isn't listed, `TheoremBox` is the same box with a free label.
+
+```astro
+<TheoremBox kind="Axiom">Every deck has a cover slide.</TheoremBox>
+```

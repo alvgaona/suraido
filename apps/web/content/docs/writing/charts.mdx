@@ -1,0 +1,27 @@
+---
+title: Charts
+description: Recharts in React islands, themed from the deck.
+---
+
+Charts use [Recharts](https://recharts.org) through React islands. They are opt-in, so a deck
+without charts ships no React. Add the React integration and the peer first.
+
+```sh
+pnpm astro add react
+pnpm add recharts
+```
+
+```astro
+---
+import { BarChart } from "suraido/react";
+---
+<BarChart
+  client:only="react"
+  x="label"
+  series={[{ key: "value", label: "Share %" }]}
+  data={[{ label: "Static", value: 100 }, { label: "Islands", value: 42 }]}
+/>
+```
+
+Series colours follow the theme. `react`, `react-dom` and `recharts` are optional peer dependencies,
+needed only when you import `suraido/react`.

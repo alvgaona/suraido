@@ -1,0 +1,8 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { Readme } from '@/components/readme';
+---
+
+<Layout title="suraido" description="A slide framework on Astro.">
+  <Readme client:load pathname={Astro.url.pathname} params={Astro.params} />
+</Layout>

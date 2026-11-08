@@ -1,11 +1,12 @@
 // What actually ships: only the fonts the deck selected, and a theme that
 // carries the dual-mode contract. Pure build-output assertions, no browser.
-import { expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DIST } from "./helpers/deck";
+import { DIST } from "./helpers/deck.ts";
 
-const REPO = join(import.meta.dir, "..");
+const REPO = join(import.meta.dirname, "..");
 
 const assets = readdirSync(join(DIST, "_astro"));
 const woff2 = assets.filter((f) => f.endsWith(".woff2"));
@@ -15,27 +16,27 @@ const css = assets.filter((f) => f.endsWith(".css")).map((f) => readFileSync(joi
 const shipped = (family: string) => woff2.some((f) => f.startsWith(`${family}-`));
 
 test("ships the fonts the deck selected", () => {
-  expect(shipped("geist")).toBe(true);
-  expect(shipped("geist-mono")).toBe(true);
-  expect(shipped("fraunces")).toBe(true);
+  assert.equal(shipped("geist"), true);
+  assert.equal(shipped("geist-mono"), true);
+  assert.equal(shipped("fraunces"), true);
 });
 
 test("does NOT ship bundled fonts the deck did not select", () => {
   // The whole point of the on-demand font registry: unselected families must
   // leave no woff2 behind, even though suraido depends on them.
-  expect(shipped("inter")).toBe(false);
-  expect(shipped("jetbrains-mono")).toBe(false);
+  assert.equal(shipped("inter"), false);
+  assert.equal(shipped("jetbrains-mono"), false);
 });
 
 test("the injected theme carries the dual-mode contract", () => {
-  expect(css).toContain("--deck-supports-toggle");
-  expect(css).toContain("#101010"); // the dark background
-  expect(css).toMatch(/\[data-theme=["']?light["']?\]/); // quotes get minified away
+  assert.ok(css.includes("--deck-supports-toggle"));
+  assert.ok(css.includes("#101010")); // the dark background
+  assert.match(css, /\[data-theme=["']?light["']?\]/); // quotes get minified away
 });
 
 test("the display font resolves to the serif slot", () => {
-  expect(css).toContain("--deck-font-display");
-  expect(css).toContain("Fraunces Variable");
+  assert.ok(css.includes("--deck-font-display"));
+  assert.ok(css.includes("Fraunces Variable"));
 });
 
 test("cascade order puts Tailwind utilities above framework components", () => {
@@ -45,8 +46,8 @@ test("cascade order puts Tailwind utilities above framework components", () => {
   const css = readFileSync(join(REPO, "packages/suraido/styles/global.css"), "utf8");
   const decl = css.match(/@layer\s+([^;]+);/)?.[1] ?? "";
   const at = (name: string) => decl.split(",").findIndex((l) => l.trim() === name);
-  expect(at("suraido")).toBeGreaterThan(at("base")); // beats preflight
-  expect(at("utilities")).toBeGreaterThan(at("suraido")); // utilities win
-  expect(at("slides")).toBeGreaterThan(at("suraido")); // a deck's own slide styles win
-  expect(at("utilities")).toBeGreaterThan(at("slides"));
+  assert.ok(at("suraido") > at("base")); // beats preflight
+  assert.ok(at("utilities") > at("suraido")); // utilities win
+  assert.ok(at("slides") > at("suraido")); // a deck's own slide styles win
+  assert.ok(at("utilities") > at("slides"));
 });

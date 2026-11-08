@@ -1,0 +1,25 @@
+---
+title: Diagrams
+description: Mermaid diagrams from .mmd files, themed and redrawn with the deck.
+---
+
+Flowcharts, sequence diagrams and the rest come from [Mermaid](https://mermaid.js.org). Like
+charts they are opt-in, so a deck without diagrams ships none of it.
+
+```sh
+pnpm add mermaid
+```
+
+Keep each diagram in its own `.mmd` file and import it with Vite's `?raw`. You get Mermaid syntax
+highlighting, formatters leave it alone, and it arrives typed as a string.
+
+```astro
+---
+import Mermaid from "suraido/components/Mermaid.astro";
+import flow from "../diagrams/pipeline.mmd?raw";
+---
+<Mermaid chart={flow} caption="how a deck is built" />
+```
+
+Diagrams take their colours from the `--deck-*` palette and redraw when you flip between dark and
+light. `mermaid` is an optional peer dependency.

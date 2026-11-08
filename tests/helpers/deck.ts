@@ -2,9 +2,12 @@
 // Requires `demo/dist` (the root `test` script builds it first).
 import { chromium, type Browser, type Page } from "playwright";
 import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { extname, join, resolve } from "node:path";
 
-export const DIST = resolve(import.meta.dir, "../../demo/dist");
+export const DIST = resolve(import.meta.dirname, "../../apps/demo/dist");
 
 const TYPES: Record<string, string> = {
   ".html": "text/html",
@@ -28,25 +31,23 @@ export interface Harness {
 
 export async function startHarness(): Promise<Harness> {
   if (!existsSync(join(DIST, "index.html"))) {
-    throw new Error(`suraido tests: ${DIST}/index.html missing — run \`bun run build\` first.`);
+    throw new Error(`suraido tests: ${DIST}/index.html missing — run \`pnpm build\` first.`);
   }
 
-  const server = Bun.serve({
-    port: 0,
-    idleTimeout: 60,
-    async fetch(req) {
-      let p = new URL(req.url).pathname;
-      if (p === "/") p = "/index.html";
-      if (p.endsWith("/")) p += "index.html";
-      const file = Bun.file(join(DIST, p));
-      if (!(await file.exists())) return new Response("404", { status: 404 });
-      return new Response(file, {
-        headers: { "content-type": TYPES[extname(p)] ?? "application/octet-stream" },
-      });
-    },
+  const server = createServer(async (req, res) => {
+    let p = new URL(req.url!, "http://x").pathname;
+    if (p === "/") p = "/index.html";
+    if (p.endsWith("/")) p += "index.html";
+    try {
+      const body = await readFile(join(DIST, p));
+      res.writeHead(200, { "content-type": TYPES[extname(p)] ?? "application/octet-stream" }).end(body);
+    } catch {
+      res.writeHead(404).end("404");
+    }
   });
+  await new Promise<void>((done) => server.listen(0, done));
 
-  const origin = `http://localhost:${server.port}`;
+  const origin = `http://localhost:${(server.address() as AddressInfo).port}`;
   const browser = await chromium.launch();
 
   return {
@@ -65,7 +66,8 @@ export async function startHarness(): Promise<Harness> {
     },
     async stop() {
       await browser.close();
-      server.stop(true);
+      server.closeAllConnections();
+      server.close();
     },
   };
 }

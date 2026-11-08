@@ -1,0 +1,52 @@
+---
+title: Themes
+description: Built-in themes, your own CSS file, and dark and light in one deck.
+---
+
+## Built-in themes
+
+| Theme | Look |
+| --- | --- |
+| `midnight` | Warm dark. The default. |
+| `light` | Warm paper. |
+| `branding` | Studio black with a serif display. Pair it with `fonts: { serif: "fraunces" }`. |
+| `pitch` | Crisp light, safe on projectors. |
+| `marketing` | Violet dark. |
+
+```js
+suraido({ theme: "light" })
+```
+
+## Your own theme
+
+A theme is a CSS file that sets the `--deck-*` variables. Pass its path, relative to the project.
+
+```css title="my-theme.css"
+:root {
+  --deck-bg: #0d1117;
+  --deck-fg: #e6edf3;
+  --deck-accent: #ff7b72;
+  --deck-font-display: var(--deck-font-serif); /* big headings, defaults to sans */
+}
+```
+
+```js
+suraido({ theme: "./my-theme.css" })
+```
+
+The built-in themes in `suraido/themes/` list every variable.
+
+## Dark and light in one deck
+
+Define both palettes in one file and set `--deck-supports-toggle: 1`. suraido then shows a toggle
+(also the `T` key), follows the OS preference and remembers the choice.
+
+```css
+:root {
+  --deck-bg: #101010; /* dark palette */
+  --deck-supports-toggle: 1;
+}
+:root[data-theme="light"] {
+  --deck-bg: #f4f2eb; /* light palette */
+}
+```

@@ -1,0 +1,52 @@
+---
+title: Components
+description: The building blocks of a slide.
+---
+
+Import components from `suraido/components/<Name>.astro`.
+
+## Slide
+
+`Slide` is the only slide-level component. It takes a `title` (shown in the overview and the
+command palette), `number` to hide the slide number, and `notes` for the presenter view.
+
+```astro
+---
+import Slide from "suraido/components/Slide.astro";
+---
+<Slide title="Why now" notes="Mention the launch date.">
+  <h1 class="deck-title">Why now</h1>
+</Slide>
+```
+
+## Content
+
+`Columns` · `Grid` · `Card` · `Callout` · `Stat` · `Quote` · `Badge` · `List` and `ListItem` ·
+`Table` · `Figure` · `Image` · `Video` · `Timeline` and `Event` · `CodeBlock`
+
+```astro
+<List reveal>  <!-- reveal steps the items, ordered makes it an <ol> -->
+  <ListItem>Items take real markup, <code class="deck-kbd">inline</code> or components</ListItem>
+  <ListItem>No HTML strings to escape</ListItem>
+</List>
+```
+
+`CodeBlock` highlights with Shiki inside a window frame with an optional `title`, a copy button and
+opt-in line `numbers`.
+
+## Fragments
+
+Wrap content in `Steps` and `Step` to reveal it one press at a time. The right arrow steps through
+fragments before it moves to the next slide.
+
+```astro
+<Steps>
+  <Step>First</Step>
+  <Step>Then</Step>
+</Steps>
+```
+
+## Classes
+
+Underneath, components emit `deck-*` classes on the themeable `--deck-*` variables. You can use the
+classes directly, for example `deck-eyebrow`, `deck-title`, `deck-lead` and `deck-kbd`.

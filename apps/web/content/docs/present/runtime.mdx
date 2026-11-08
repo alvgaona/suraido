@@ -1,0 +1,38 @@
+---
+title: Presenting
+description: Keys, the command palette, the overview and the presenter view.
+---
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| `←` `→` | Previous and next. `→` steps through fragments first. |
+| `Home` `End` | First and last slide |
+| `F` | Fullscreen |
+| `O` | Overview grid |
+| `P` | Presenter view |
+| `T` | Dark or light, when the theme supports both |
+| `⌘K` or `Ctrl-K` | Command palette |
+
+A hash deep-links a slide, so `#3` opens the third.
+
+## Command palette
+
+`⌘K` opens one searchable list of every action, with its shortcut, and every slide by title or
+number. Type to filter, move with the arrows, `Enter` runs and `Esc` closes. It doubles as the
+deck's shortcut reference.
+
+## Presenter view
+
+`P` opens the presenter view in a second window. It shows the current and next slide, the slide's
+`notes` and a timer, and stays in sync with the deck.
+
+## Transitions
+
+```js
+suraido({ transition: "slide" })
+```
+
+`fade` is the default. `slide` also moves the incoming slide in from the direction you are going.
+Both drop the motion under `prefers-reduced-motion`.

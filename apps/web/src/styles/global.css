@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import 'fumadocs-ui/css/lib/default-colors.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* suraido docs: monochrome, after Better Auth. Pure black and white surfaces, the text colour is
+   the accent, thin borders, square corners, Geist. */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+}
+
+:root {
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #0a0a0a;
+  --color-fd-muted: #f5f5f5;
+  --color-fd-muted-foreground: #666666;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #0a0a0a;
+  --color-fd-card: #fafafa;
+  --color-fd-card-foreground: #0a0a0a;
+  --color-fd-border: #e5e5e5;
+  --color-fd-primary: #0a0a0a;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #f5f5f5;
+  --color-fd-secondary-foreground: #0a0a0a;
+  --color-fd-accent: #f0f0f0;
+  --color-fd-accent-foreground: #0a0a0a;
+  --color-fd-ring: #a3a3a3;
+}
+
+.dark {
+  --color-fd-background: #000000;
+  --color-fd-foreground: #fafafa;
+  --color-fd-muted: #0f0f0f;
+  --color-fd-muted-foreground: #a1a1a1;
+  --color-fd-popover: #0a0a0a;
+  --color-fd-popover-foreground: #fafafa;
+  --color-fd-card: #0a0a0a;
+  --color-fd-card-foreground: #fafafa;
+  --color-fd-border: #1f1f1f;
+  --color-fd-primary: #fafafa;
+  --color-fd-primary-foreground: #000000;
+  --color-fd-secondary: #0f0f0f;
+  --color-fd-secondary-foreground: #fafafa;
+  --color-fd-accent: #141414;
+  --color-fd-accent-foreground: #fafafa;
+  --color-fd-ring: #525252;
+}
+
+.prose :not(pre) > code {
+  background: var(--color-fd-muted);
+  border-color: var(--color-fd-border);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}

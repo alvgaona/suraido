@@ -1,0 +1,30 @@
+---
+title: Sizing and CSS
+description: The design width, and a cascade order where your CSS wins.
+---
+
+## Everything at once
+
+Slides are written against a fixed design width, `1920` px by default, that the deck scales to fill
+the browser. So `width` is also the presentation scale. A smaller width makes everything bigger.
+
+```js
+suraido({ width: 1600 }) // about 1.2× larger on screen, still fills the window
+```
+
+## One component
+
+suraido declares an explicit cascade order, so overriding never turns into a specificity fight.
+
+```txt
+Tailwind base  <  deck-* components  <  your slide styles  <  Tailwind utilities  <  your CSS
+```
+
+So `class="deck-title text-6xl"` does what it looks like and the utility wins. Unlayered CSS (your
+stylesheet or theme file) beats everything, so you can restyle any `deck-*` class without
+`!important`.
+
+```css title="my-theme.css"
+.deck-title { font-size: 64px; }
+.deck-lead { font-size: 26px; line-height: 1.4; }
+```

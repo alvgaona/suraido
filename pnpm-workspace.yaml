@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  lefthook: true
+minimumReleaseAgeExclude:
+  - '@fumadocs/base-ui@16.18.2'
+  - fumadocs-core@16.18.2
+overrides:
+  # @napi-rs/wasm-runtime's peer range lets pnpm pick the 2.0 beta, which crashes `astro check` on exit.
+  '@emnapi/runtime': ^1.11.3

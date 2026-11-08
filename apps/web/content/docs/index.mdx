@@ -1,0 +1,31 @@
+---
+title: Introduction
+description: A slide framework on Astro. Slides are components, the deck is one static page.
+icon: BookOpen
+---
+
+suraido is a slide framework on [Astro](https://astro.build). You write each slide as an Astro
+component, and the deck runs as a single static page with a small client runtime. It handles
+letterbox scaling, navigation, fragments, an overview grid, native-resolution portals, a presenter
+view and PDF export.
+
+The name is スライド (*suraido*), Japanese for "slide".
+
+## What you get
+
+- **Slides as files.** Each slide is a file in `src/slides/`, collected in filename order.
+- **A component library.** Layout, cards, callouts, stats, tables, timelines, code blocks,
+  maths, theorem environments, charts and diagrams.
+- **A presenter view.** Notes, a timer and the next slide in a second window, kept in sync.
+- **Portals.** Live web apps embedded at their native resolution inside a scaled slide.
+- **Themes.** Five built-in themes, or your own CSS file. One deck can carry dark and light.
+- **PDF export.** Every slide rendered by headless Chromium into one PDF.
+
+## Next
+
+<Cards>
+  <Card title="Quickstart" href="/docs/get-started/quickstart" />
+  <Card title="Project structure" href="/docs/get-started/project-structure" />
+  <Card title="Components" href="/docs/writing/components" />
+  <Card title="Themes" href="/docs/customize/themes" />
+</Cards>

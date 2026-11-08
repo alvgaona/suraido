@@ -1,0 +1,55 @@
+---
+title: Integration
+description: Every option of the suraido Astro integration.
+---
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import suraido from "suraido";
+
+export default defineConfig({
+  integrations: [suraido({ theme: "light", math: false })],
+});
+```
+
+<TypeTable
+  type={{
+    theme: {
+      description: 'A built-in theme or a project-relative path to a .css file that sets the --deck-* variables.',
+      type: '"midnight" | "light" | "branding" | "pitch" | "marketing" | string',
+      default: '"midnight"',
+    },
+    fonts: {
+      description: 'Fonts for the three slots. Each is a bundled key or a raw font-family string.',
+      type: '{ sans?, mono?, serif? }',
+      default: 'Inter, JetBrains Mono, system serif',
+    },
+    width: {
+      description: 'Design width of a slide in CSS px. A smaller width renders everything bigger.',
+      type: 'number',
+      default: '1920',
+    },
+    math: {
+      description: 'KaTeX support for <Math>. false drops KaTeX and <Math> renders raw LaTeX.',
+      type: 'boolean',
+      default: 'true',
+    },
+    transition: {
+      description: 'How one slide gives way to the next.',
+      type: '"fade" | "slide"',
+      default: '"fade"',
+    },
+  }}
+/>
+
+## Exports
+
+| Import | What it is |
+| --- | --- |
+| `suraido` | The Astro integration |
+| `suraido/Deck.astro` | A deck from collected slides |
+| `suraido/DeckLayout.astro` | A deck with slides inline |
+| `suraido/slides` | `collectSlides` |
+| `suraido/components/*` | The component library |
+| `suraido/react` | Chart islands and the command palette |
+| `suraido/styles.css` | The global stylesheet |

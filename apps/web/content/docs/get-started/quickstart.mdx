@@ -1,0 +1,46 @@
+---
+title: Quickstart
+description: Scaffold a deck, run it and pick a template.
+---
+
+## Create a deck
+
+```sh
+pnpm create suraido my-deck
+cd my-deck
+pnpm dev   # http://localhost:4321
+```
+
+This scaffolds an Astro project wired to suraido with a starter deck. Pass `--no-install` or
+`--no-git` to skip those prompts.
+
+## Templates
+
+The scaffolder asks which template to start from. Pass `--template <name>` to skip the question.
+
+| Template | Theme | What you get |
+| --- | --- | --- |
+| `default` | `midnight` | A minimal starter deck of four slides. |
+| `branding` | `branding` | Brand guidelines. Mission, personality, logo rules, colour, type scale, voice. |
+| `pitch` | `pitch` | Investor pitch. Problem, solution, market, traction, model, team, ask. |
+| `marketing` | `marketing` | Campaign plan. Insight, positioning, pillars, funnel, channels, KPIs. |
+
+```sh
+pnpm create suraido my-pitch --template pitch
+```
+
+Each template is an `astro.config.mjs` and a `src/slides/` folder. The copy is placeholder text,
+meant to be rewritten. Every template's look also ships as a built-in theme, so an existing deck
+gets the palette with `suraido({ theme: "pitch" })`.
+
+## Add suraido to an existing project
+
+```js title="astro.config.mjs"
+import { defineConfig } from "astro/config";
+import suraido from "suraido";
+
+export default defineConfig({ integrations: [suraido()] });
+```
+
+The integration wires Tailwind v4 and adds the `/presenter` route. See
+[the integration reference](/docs/reference/integration) for every option.

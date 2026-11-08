@@ -1,0 +1,25 @@
+---
+title: Contributing
+description: Work on suraido itself.
+---
+
+suraido is a pnpm workspace.
+
+- `packages/suraido`, the framework.
+- `packages/create-suraido`, the `pnpm create suraido` scaffolder and its templates.
+- `apps/demo`, a suraido deck about suraido. The tests run against it.
+- `apps/web`, this documentation site.
+
+```sh
+pnpm install
+pnpm dev         # the demo deck
+pnpm typecheck   # astro check
+pnpm test        # build the demo, then the browser tests
+pnpm docs        # this site
+```
+
+The browser tests need Chromium once, with `pnpm exec playwright install chromium`.
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org), checked by a commit-msg
+hook and in CI. Pushing a `v*` tag publishes `suraido` and `create-suraido` to npm and writes the
+release notes from the commits.
