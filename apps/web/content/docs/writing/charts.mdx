@@ -6,12 +6,12 @@ description: Recharts in React islands, themed from the deck.
 Charts use [Recharts](https://recharts.org) through React islands. They are opt-in, so a deck
 without charts ships no React. Add the React integration and the peer first.
 
-```sh
-pnpm astro add react
-pnpm add recharts
+```npm
+npx astro add react
+npm install recharts
 ```
 
-```astro
+```astro title="src/slides/07-chart.astro"
 ---
 import { BarChart } from "suraido/react";
 ---

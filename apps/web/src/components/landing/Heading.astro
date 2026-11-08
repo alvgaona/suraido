@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  class?: string;
+}
+const { eyebrow, title, lead, class: cls = '' } = Astro.props;
+---
+
+<div class:list={['flex max-w-2xl flex-col gap-4', cls]}>
+  <p class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-fd-muted-foreground">
+    <span class="size-1.5 bg-racing"></span>
+    {eyebrow}
+  </p>
+  <h2 class="display text-3xl md:text-[2.75rem]">{title}</h2>
+  {lead && <p class="text-lg text-fd-muted-foreground">{lead}</p>}
+  <slot />
+</div>

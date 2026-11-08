@@ -7,7 +7,7 @@ description: KaTeX at build time and amsthm-style theorem environments.
 
 `Math` renders LaTeX with KaTeX at build time. Add `display` for a block equation.
 
-```astro
+```astro title="src/slides/04-maths.astro"
 <Math expr={"e^{i\\pi} + 1 = 0"} />
 <Math display expr={"\\int_0^1 x^2\\,dx = \\tfrac{1}{3}"} />
 ```
@@ -19,7 +19,7 @@ Set `math: false` in the integration to drop KaTeX. `Math` then renders the raw 
 `Theorem` · `Lemma` · `Corollary` · `Proposition` · `Conjecture` · `Definition` · `Example` ·
 `Remark` · `Proof`
 
-```astro
+```astro title="src/slides/04-maths.astro"
 <Definition name="Prime">
   An integer <Math expr={"p > 1"} /> is prime when its only divisors are 1 and <Math expr={"p"} />.
 </Definition>
@@ -36,6 +36,6 @@ drop it. Following amsthm, theorem-like statements are set in italics and defini
 
 For an environment that isn't listed, `TheoremBox` is the same box with a free label.
 
-```astro
+```astro title="src/slides/04-maths.astro"
 <TheoremBox kind="Axiom">Every deck has a cover slide.</TheoremBox>
 ```

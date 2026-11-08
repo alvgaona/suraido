@@ -30,3 +30,14 @@ export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
 
   return { segments, url: getImageUrl(segments, page.locale) };
 }
+
+export const repo = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
+
+export const links = {
+  docs: docsRoute,
+  quickstart: `${docsRoute}/get-started/quickstart`,
+  demo: `${repo}/tree/${gitConfig.branch}/apps/demo`,
+  releases: `${repo}/releases`,
+  npm: 'https://www.npmjs.com/package/suraido',
+  issues: `${repo}/issues`,
+};

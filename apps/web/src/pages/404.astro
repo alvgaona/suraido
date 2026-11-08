@@ -1,8 +1,24 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { NotFound } from '@/components/home';
+import { SiteHeader } from '@/components/site-header';
+import Section from '@/components/landing/Section.astro';
+import Footer from '@/components/landing/Footer.astro';
+import { docsRoute } from '@/lib/shared';
 ---
 
-<Layout title="Not Found">
-  <NotFound client:load pathname={Astro.url.pathname} params={Astro.params} />
+<Layout title="Not found">
+  <SiteHeader client:load pathname={Astro.url.pathname} params={Astro.params} />
+  <main class="flex-1">
+    <Section inner="py-32">
+      <div class="flex flex-col items-start gap-6">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-fd-muted-foreground">404 · slide not found</p>
+        <h1 class="display text-5xl md:text-7xl">This slide was cut from the talk.</h1>
+        <div class="flex gap-2">
+          <a href="/" class="btn btn-primary">back home</a>
+          <a href={docsRoute} class="btn btn-outline">read the docs</a>
+        </div>
+      </div>
+    </Section>
+  </main>
+  <Footer />
 </Layout>

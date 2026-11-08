@@ -1,62 +1,255 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
 @import 'fumadocs-ui/css/lib/default-colors.css';
 @import 'fumadocs-ui/css/preset.css';
 
-/* suraido docs: monochrome, after Better Auth. Pure black and white surfaces, the text colour is
-   the accent, thin borders, square corners, Geist. */
+/* suraido site. Black #010101, ice grey and racing red, about 70/25/5. Dark mode is mostly black
+   with ice grey surfaces, light mode the reverse. Inverse surfaces on the home page take
+   the other mode's palette, the docs stay in one mode. Monospace display type over an Inter body, tight 4px
+   corners, framed columns. */
 @theme {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-obsidian: #010101;
+  --color-ice: #dfe5eb;
+  --color-racing: #ef233c;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
 }
 
-:root {
-  --color-fd-background: #ffffff;
-  --color-fd-foreground: #0a0a0a;
-  --color-fd-muted: #f5f5f5;
-  --color-fd-muted-foreground: #666666;
-  --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: #0a0a0a;
-  --color-fd-card: #fafafa;
-  --color-fd-card-foreground: #0a0a0a;
-  --color-fd-border: #e5e5e5;
-  --color-fd-primary: #0a0a0a;
+:root,
+.dark .inverse {
+  --color-fd-background: #dfe5eb;
+  --color-fd-foreground: #010101;
+  --color-fd-muted: #d2d9e0;
+  --color-fd-muted-foreground: #4a505b;
+  --color-fd-popover: #eaeef2;
+  --color-fd-popover-foreground: #010101;
+  --color-fd-card: #e8ecf0;
+  --color-fd-card-foreground: #010101;
+  --color-fd-border: #c3cbd4;
+  /* racing red darkened for text, #ef233c is under 4.5:1 on ice grey */
+  --color-fd-primary: #c8102e;
   --color-fd-primary-foreground: #ffffff;
-  --color-fd-secondary: #f5f5f5;
-  --color-fd-secondary-foreground: #0a0a0a;
-  --color-fd-accent: #f0f0f0;
-  --color-fd-accent-foreground: #0a0a0a;
-  --color-fd-ring: #a3a3a3;
+  --color-fd-secondary: #d2d9e0;
+  --color-fd-secondary-foreground: #010101;
+  --color-fd-accent: #d2d9e0;
+  --color-fd-accent-foreground: #010101;
+  --color-fd-ring: #ef233c;
 }
 
-.dark {
-  --color-fd-background: #000000;
-  --color-fd-foreground: #fafafa;
-  --color-fd-muted: #0f0f0f;
-  --color-fd-muted-foreground: #a1a1a1;
-  --color-fd-popover: #0a0a0a;
-  --color-fd-popover-foreground: #fafafa;
-  --color-fd-card: #0a0a0a;
-  --color-fd-card-foreground: #fafafa;
-  --color-fd-border: #1f1f1f;
-  --color-fd-primary: #fafafa;
-  --color-fd-primary-foreground: #000000;
-  --color-fd-secondary: #0f0f0f;
-  --color-fd-secondary-foreground: #fafafa;
-  --color-fd-accent: #141414;
-  --color-fd-accent-foreground: #fafafa;
-  --color-fd-ring: #525252;
+.dark,
+.inverse {
+  --color-fd-background: #010101;
+  --color-fd-foreground: #dfe5eb;
+  --color-fd-muted: #121212;
+  --color-fd-muted-foreground: #8d949e;
+  --color-fd-popover: #0b0b0b;
+  --color-fd-popover-foreground: #dfe5eb;
+  --color-fd-card: #0b0b0b;
+  --color-fd-card-foreground: #dfe5eb;
+  --color-fd-border: #232323;
+  --color-fd-primary: #ef233c;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #121212;
+  --color-fd-secondary-foreground: #dfe5eb;
+  --color-fd-accent: #171717;
+  --color-fd-accent-foreground: #dfe5eb;
+  --color-fd-ring: #ef233c;
+}
+
+.inverse {
+  background: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+}
+
+@layer components {
+  /* buttons, small and square with lowercase mono labels */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    padding-inline: 1rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: lowercase;
+    white-space: nowrap;
+    transition: background-color 150ms, border-color 150ms, color 150ms, filter 150ms;
+  }
+  .btn-sm {
+    height: 2rem;
+    padding-inline: 0.75rem;
+  }
+  .btn-primary {
+    background: var(--color-racing);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+  }
+  .btn-solid {
+    background: var(--color-fd-foreground);
+    color: var(--color-fd-background);
+  }
+  .btn-solid:hover {
+    opacity: 0.88;
+  }
+  .btn-outline {
+    border-color: var(--color-fd-border);
+    background: var(--color-fd-background);
+    color: var(--color-fd-foreground);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-fd-muted-foreground);
+  }
+  .btn-ghost {
+    color: var(--color-fd-muted-foreground);
+  }
+  .btn-ghost:hover {
+    color: var(--color-fd-foreground);
+  }
+
+  .display {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  /* tick marks hanging off a divider at each sixth of the width */
+  .ticks,
+  .prose h2:not(:first-child) {
+    --tick: linear-gradient(var(--color-fd-border), var(--color-fd-border));
+    background-image: var(--tick), var(--tick), var(--tick), var(--tick), var(--tick);
+    background-size: 1px 0.5rem;
+    background-repeat: no-repeat;
+    background-position:
+      calc(100% / 6) 0,
+      calc(100% / 3) 0,
+      50% 0,
+      calc(200% / 3) 0,
+      calc(500% / 6) 0;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(var(--color-fd-border) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  /* Shiki output from astro:components Code, dual themes without a default colour */
+  .code-panel pre {
+    margin: 0;
+    padding: 1.25rem 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    counter-reset: line;
+  }
+  .code-panel .line {
+    padding-inline-end: 1.5rem;
+  }
+  .code-panel .line::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 3rem;
+    padding-inline-end: 1.25rem;
+    text-align: end;
+    color: var(--color-fd-muted-foreground);
+    opacity: 0.6;
+  }
+  .code-panel span[style*='--shiki'] {
+    color: var(--shiki-light);
+  }
+  .dark .code-panel span[style*='--shiki'] {
+    color: var(--shiki-dark);
+  }
+}
+
+/* docs content. Second-level headings open a numbered section across the full column, the same
+   numbers as the outline on the right. */
+.prose {
+  counter-reset: section;
+}
+.prose :is(h1, h2, h3) {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  scroll-margin-top: 5rem;
+}
+.prose h2 {
+  counter-increment: section;
+  margin-top: 4rem;
+  margin-inline: -1.25rem;
+  padding: 2.5rem 1.25rem 0;
+  border-top: 1px solid var(--color-fd-border);
+  font-size: 1.75rem;
+}
+.prose h2::before {
+  content: counter(section, decimal-leading-zero);
+  margin-inline-end: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-fd-primary);
+}
+@media (width >= 48rem) {
+  .prose h2 {
+    margin-inline: -3rem;
+    padding-inline: 3rem;
+  }
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .prose :not(pre) > code {
+  border-radius: 3px;
   background: var(--color-fd-muted);
   border-color: var(--color-fd-border);
+}
+
+/* code block file names and tabs in the mono of the buttons */
+figure.shiki figcaption,
+.prose [role='tab'] {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* code blocks, square frames and line numbers once a block runs past one line */
+figure.shiki {
+  border-radius: 4px;
+  background: var(--color-fd-card);
+}
+figure.shiki pre {
+  counter-reset: line;
+}
+figure.shiki:has(.line + .line) .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.75rem;
+  margin-inline: -0.5rem 1rem;
+  text-align: end;
+  color: var(--color-fd-muted-foreground);
+  opacity: 0.5;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-racing) 35%, transparent);
 }
 
 html {

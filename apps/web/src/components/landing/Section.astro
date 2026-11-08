@@ -1,0 +1,18 @@
+---
+/** A full-width band with the framed column. The side rules line up across every band, and
+    tick marks sit on the divider at each sixth of the column (.ticks). */
+interface Props {
+  id?: string;
+  inverse?: boolean;
+  class?: string;
+  inner?: string;
+}
+const { id, inverse = false, class: cls = '', inner = 'py-20 md:py-28' } = Astro.props;
+---
+
+<section id={id} class:list={['relative scroll-mt-16 border-b', inverse && 'inverse', cls]}>
+  <div class:list={['relative mx-auto max-w-7xl border-x px-4 md:px-6', inner]}>
+    <div aria-hidden="true" class="ticks pointer-events-none absolute inset-x-0 top-0 h-2"></div>
+    <slot />
+  </div>
+</section>

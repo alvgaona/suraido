@@ -1,8 +1,305 @@
 ---
+import { ArrowRight, Plus } from 'lucide-react';
 import Layout from '@/layouts/Layout.astro';
-import { Readme } from '@/components/readme';
+import { SiteHeader } from '@/components/site-header';
+import { HeroDeck } from '@/components/hero-deck';
+import { Install } from '@/components/install';
+import Section from '@/components/landing/Section.astro';
+import Heading from '@/components/landing/Heading.astro';
+import Figure from '@/components/landing/Figure.astro';
+import CodeExplorer from '@/components/landing/CodeExplorer.astro';
+import Footer from '@/components/landing/Footer.astro';
+import { links, repo } from '@/lib/shared';
+
+const stack = ['Astro', 'Tailwind CSS', 'Shiki', 'KaTeX', 'Mermaid', 'Playwright'];
+
+const features = [
+  ['Slides as components', 'One Astro file per slide, collected in filename order. No central list to keep in sync.'],
+  ['One page, one runtime', 'The deck is a single static page. Letterbox scaling, deep links and fragments.'],
+  ['Native-resolution portals', 'Embed live sites and demos at their real size inside a scaled slide.'],
+  ['Maths and theorems', 'KaTeX at build time, and amsthm-style environments that number themselves.'],
+  ['Charts and diagrams', 'Recharts islands and Mermaid diagrams, opt-in and themed from the deck palette.'],
+  ['Your CSS wins', 'An explicit cascade order, so Tailwind utilities and plain CSS beat the framework without !important.'],
+];
+
+const keys = [
+  ['Overview grid', 'Every slide at once. Click to jump.', 'O'],
+  ['Presenter view', 'Current and next slide, notes and a timer, in sync.', 'P'],
+  ['Command palette', 'Every action and every slide, searchable.', '⌘K'],
+  ['Fragments', 'Reveal a slide one step at a time.', '→'],
+  ['Dark and light', 'One deck, both modes, when the theme carries them.', 'T'],
+];
+
+// colours from packages/suraido/themes, so each card shows the template as it ships
+const templates = [
+  {
+    name: 'default',
+    theme: 'midnight',
+    text: 'A minimal starter deck of four slides.',
+    c: { bg: '#101010', fg: '#f1ede5', muted: '#a5a096', accent: '#c9a15e', line: '#35322c' },
+    eyebrow: 'スライド',
+    title: 'Your talk.',
+    serif: false,
+  },
+  {
+    name: 'branding',
+    theme: 'branding',
+    text: 'Brand guidelines with mission, logo rules, colour, type scale and voice.',
+    c: { bg: '#0b0b0c', fg: '#f6f4f0', muted: '#a8a49d', accent: '#ff5a3c', line: '#302f31' },
+    eyebrow: 'Brand book',
+    title: 'Bold by default.',
+    serif: true,
+  },
+  {
+    name: 'pitch',
+    theme: 'pitch',
+    text: 'Investor pitch with problem, market, traction, team and the ask.',
+    c: { bg: '#fbfbfa', fg: '#101114', muted: '#4c505a', accent: '#1f5eff', line: '#d2d4d9' },
+    eyebrow: 'Series A',
+    title: '$4.2M ARR.',
+    serif: false,
+  },
+  {
+    name: 'marketing',
+    theme: 'marketing',
+    text: 'Campaign plan with insight, positioning, funnel, channels and KPIs.',
+    c: { bg: '#0a0a12', fg: '#f2f0ff', muted: '#a8a4c4', accent: '#8b6cff', line: '#2b2942' },
+    eyebrow: 'Launch plan',
+    title: 'Own the category.',
+    serif: false,
+  },
+];
+
+const faq = [
+  [
+    'What is suraido?',
+    'A slide framework on Astro. You write each slide as an Astro component, and the deck builds to one static page with a presenter view and a PDF export.',
+  ],
+  [
+    'Do I need to know Astro?',
+    'Not much. A slide is HTML with a short frontmatter block for imports. If you know HTML and CSS you can write a deck, and every template is a working start.',
+  ],
+  [
+    'Can I use React components?',
+    'Yes. suraido/react ships chart islands, and any Astro island works on a slide. React, Recharts and Mermaid are optional peers, so a deck without them stays light.',
+  ],
+  ['Where can I host a deck?', 'Anywhere that serves static files. GitHub Pages, Netlify, Vercel or Cloudflare Pages all work. There is no server.'],
+  [
+    'How do I export a PDF?',
+    'Copy the export script from the demo deck and run it. It opens every slide in headless Chromium at 1920 × 1080 and assembles one PDF.',
+  ],
+  [
+    'Can I bring my own theme and fonts?',
+    'Yes. A theme is a CSS file on the --deck-* variables, and the integration takes a font for each of the sans, mono and serif slots.',
+  ],
+  ['Is it free?', 'Yes. suraido is open source under the MIT license.'],
+];
 ---
 
-<Layout title="suraido" description="A slide framework on Astro.">
-  <Readme client:load pathname={Astro.url.pathname} params={Astro.params} />
+<Layout title="suraido · slides as Astro components" description="A slide framework on Astro. Write slides as components, present one static page, export a PDF.">
+  <SiteHeader client:load pathname={Astro.url.pathname} params={Astro.params} />
+
+  <main>
+    <!-- hero -->
+    <Section inner="pt-16 pb-10 md:pt-24 md:pb-14">
+      <div aria-hidden="true" class="dot-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]">
+        {[1, 2, 3, 4, 5].map((i) => <span class="absolute inset-y-0 w-px bg-fd-border/50" style={`left: ${(i * 100) / 6}%`} />)}
+      </div>
+      <div class="relative flex flex-col gap-6">
+        <p class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-fd-muted-foreground">
+          <span class="size-1.5 bg-racing"></span>
+          スライド · a slide framework on Astro
+        </p>
+        <h1 class="display max-w-4xl text-[2.6rem] sm:text-6xl lg:text-[4.5rem]">Slides, written as Astro components</h1>
+        <p class="max-w-xl text-lg text-fd-muted-foreground">
+          Present them as one static page with a presenter view, and hand out the same deck as a PDF.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <a href={links.quickstart} class="btn btn-primary">get started <ArrowRight className="size-3.5" /></a>
+          <a href={links.docs} class="btn btn-outline">read the docs</a>
+        </div>
+      </div>
+      <Figure caption="fig. 1 — a suraido deck, try the arrow keys" class="relative mt-14">
+        <HeroDeck client:visible />
+      </Figure>
+    </Section>
+
+    <!-- stack -->
+    <Section inner="py-0 px-0! md:px-0!">
+      <div class="grid grid-cols-3 gap-px bg-fd-border md:grid-cols-6">
+        {stack.map((name) => <div class="flex h-20 items-center justify-center bg-fd-background font-mono text-sm text-fd-muted-foreground">{name}</div>)}
+      </div>
+    </Section>
+
+    <!-- code -->
+    <Section>
+      <Heading
+        eyebrow="Authoring"
+        title="Your deck, defined in code."
+        lead="A deck is an Astro project. Slides are files, themes are CSS, and everything diffs and reviews like the rest of your code."
+        class="mb-12"
+      >
+        <a href={links.quickstart} class="inline-flex items-center gap-2 font-mono text-sm hover:text-fd-primary">
+          see the quickstart <ArrowRight className="size-3.5" />
+        </a>
+      </Heading>
+      <CodeExplorer />
+    </Section>
+
+    <!-- present, the inverse band -->
+    <Section inverse>
+      <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-center">
+        <div class="flex flex-col gap-10">
+          <Heading eyebrow="Presenting" title="Present like a pro." lead="The runtime handles the room so you can handle the talk." />
+          <ul class="border-t">
+            {
+              keys.map(([name, text, key]) => (
+                <li class="flex items-center justify-between gap-6 border-b py-4">
+                  <span class="flex flex-col gap-1">
+                    <span class="font-mono">{name}</span>
+                    <span class="text-sm text-fd-muted-foreground">{text}</span>
+                  </span>
+                  <kbd class="grid h-7 min-w-7 place-items-center rounded-sm border border-b-2 px-1.5 font-mono text-xs">{key}</kbd>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <Figure caption="fig. 2 — presenter view" inner="p-3 md:p-4">
+          <div class="grid grid-cols-[2fr_1fr] gap-3">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-fd-muted-foreground">Current</span>
+              <div class="@container aspect-video rounded-sm border bg-fd-card">
+                <div class="h-full p-[7cqw]">
+                  <p class="font-mono text-[1.8cqw] uppercase tracking-[0.25em] text-fd-muted-foreground">Traction</p>
+                  <p class="display mt-[2cqw] text-[6cqw]">Talks shipped.</p>
+                  <div class="mt-[4cqw] flex h-[38%] items-end gap-[3cqw]">
+                    {[28, 41, 57, 86].map((h, i) => <div class:list={['flex-1', i === 3 ? 'bg-racing' : 'bg-fd-muted-foreground/30']} style={`height: ${h}%`} />)}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-fd-muted-foreground">Next</span>
+                <div class="@container aspect-video rounded-sm border bg-fd-card">
+                  <p class="display p-[8cqw] text-[11cqw]">Theorems number themselves.</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-center rounded-sm border bg-fd-card p-3">
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-fd-muted-foreground">Elapsed</span>
+                <span class="font-mono text-2xl tabular-nums md:text-3xl">12:48</span>
+                <span class="font-mono text-xs text-fd-muted-foreground">07 / 24</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 rounded-sm border bg-fd-card p-3">
+            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-fd-muted-foreground">Notes</span>
+            <p class="mt-1 text-sm">Pause on Q4. Mention the launch date, then hand over to the demo.</p>
+          </div>
+        </Figure>
+      </div>
+    </Section>
+
+    <!-- features -->
+    <Section inner="py-20 md:py-28">
+      <Heading eyebrow="Features" title="Everything a talk needs." class="mb-12" />
+      <div class="grid gap-px overflow-hidden rounded-md border bg-fd-border sm:grid-cols-2 lg:grid-cols-3">
+        {
+          features.map(([name, text], i) => (
+            <div class="group flex flex-col gap-3 bg-fd-background p-6 md:p-8">
+              <span class="flex items-center gap-2 font-mono text-xs text-fd-muted-foreground">
+                <span class="h-0.5 w-4 bg-racing transition-all group-hover:w-8" />
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="font-mono text-lg tracking-tight">{name}</h3>
+              <p class="text-sm text-fd-muted-foreground">{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </Section>
+
+    <!-- templates -->
+    <Section id="templates">
+      <Heading
+        eyebrow="Templates"
+        title="Start from a template."
+        lead="Each template is a theme and a set of slides with placeholder copy. Every look also ships as a built-in theme for decks you already have."
+        class="mb-12"
+      />
+      <div class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2">
+        {
+          templates.map((t) => (
+            <article class="flex min-w-0 flex-col gap-4">
+              <div class="dot-grid grid place-items-center rounded-md border bg-fd-muted/40 px-[10%] py-[8%]">
+                <div
+                  class="@container aspect-video w-full rounded-sm shadow-xl shadow-black/20"
+                  style={`background: ${t.c.bg}; color: ${t.c.fg}; outline: 1px solid ${t.c.line}`}
+                >
+                  <div class="flex h-full flex-col justify-between p-[7cqw]">
+                    <span class="font-mono text-[2cqw] uppercase tracking-[0.25em]" style={`color: ${t.c.muted}`}>
+                      {t.eyebrow}
+                    </span>
+                    <div class="flex flex-col gap-[2.5cqw]">
+                      <span class="h-[0.8cqw] w-[10cqw]" style={`background: ${t.c.accent}`} />
+                      <p class:list={['text-[8cqw] leading-none tracking-tight', t.serif ? 'font-serif' : 'font-semibold']}>{t.title}</p>
+                    </div>
+                    <span class="flex justify-between font-mono text-[1.8cqw]" style={`color: ${t.c.muted}`}>
+                      <span>{t.theme}</span>
+                      <span>01 / 12</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="font-mono text-lg">{t.name}</h3>
+                <span class="font-mono text-xs text-fd-muted-foreground">theme · {t.theme}</span>
+              </div>
+              <p class="-mt-2 text-sm text-fd-muted-foreground">{t.text}</p>
+              <code class="flex h-10 items-center gap-3 overflow-x-auto rounded-md border bg-fd-card px-4 font-mono text-[13px] whitespace-nowrap">
+                <span class="select-none text-fd-muted-foreground">$</span>
+                npm create suraido@latest my-deck{t.name !== 'default' && ` -- --template ${t.name}`}
+              </code>
+            </article>
+          ))
+        }
+      </div>
+    </Section>
+
+    <!-- faq -->
+    <Section>
+      <div class="grid gap-12 lg:grid-cols-[1fr_2fr]">
+        <Heading eyebrow="FAQ" title="Questions." />
+        <div class="border-t">
+          {
+            faq.map(([q, a]) => (
+              <details class="group border-b">
+                <summary class="flex cursor-pointer list-none items-center gap-3 py-5 [&::-webkit-details-marker]:hidden">
+                  <span class="font-mono text-fd-primary">&gt;</span>
+                  <span class="flex-1">{q}</span>
+                  <Plus className="size-4 text-fd-muted-foreground transition-transform group-open:rotate-45" />
+                </summary>
+                <p class="max-w-2xl pb-5 ps-6 text-fd-muted-foreground">{a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </Section>
+
+    <!-- call to action -->
+    <Section inverse inner="py-24 md:py-32">
+      <div class="flex flex-col items-center gap-8 text-center">
+        <h2 class="display max-w-3xl text-4xl md:text-6xl">Now go give a <span class="text-fd-primary">great talk.</span></h2>
+        <Install client:visible className="w-full max-w-md text-start" />
+        <div class="flex flex-wrap justify-center gap-2">
+          <a href={links.quickstart} class="btn btn-primary">get started <ArrowRight className="size-3.5" /></a>
+          <a href={repo} class="btn btn-outline">star on github</a>
+        </div>
+      </div>
+    </Section>
+  </main>
+
+  <Footer />
 </Layout>

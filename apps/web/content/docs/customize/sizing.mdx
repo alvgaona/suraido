@@ -8,7 +8,7 @@ description: The design width, and a cascade order where your CSS wins.
 Slides are written against a fixed design width, `1920` px by default, that the deck scales to fill
 the browser. So `width` is also the presentation scale. A smaller width makes everything bigger.
 
-```js
+```js title="astro.config.mjs"
 suraido({ width: 1600 }) // about 1.2× larger on screen, still fills the window
 ```
 
@@ -16,7 +16,7 @@ suraido({ width: 1600 }) // about 1.2× larger on screen, still fills the window
 
 suraido declares an explicit cascade order, so overriding never turns into a specificity fight.
 
-```txt
+```txt title="Cascade order"
 Tailwind base  <  deck-* components  <  your slide styles  <  Tailwind utilities  <  your CSS
 ```
 

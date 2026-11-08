@@ -54,7 +54,7 @@ a design decision, so the scaffolder gives you editable compositions over `Slide
 
 To keep everything inline, use `DeckLayout` directly.
 
-```astro
+```astro title="src/pages/index.astro"
 ---
 import DeckLayout from "suraido/DeckLayout.astro";
 import Slide from "suraido/components/Slide.astro";
@@ -71,7 +71,7 @@ import Math from "suraido/components/Math.astro";
 
 `Deck` and `DeckLayout` take a `head` slot for anything that belongs in `<head>`.
 
-```astro
+```astro title="src/pages/index.astro"
 <Deck title="My talk" slides={slides}>
   <meta slot="head" name="description" content="Slides for my talk" />
 </Deck>

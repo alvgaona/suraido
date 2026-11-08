@@ -10,7 +10,7 @@ Import components from `suraido/components/<Name>.astro`.
 `Slide` is the only slide-level component. It takes a `title` (shown in the overview and the
 command palette), `number` to hide the slide number, and `notes` for the presenter view.
 
-```astro
+```astro title="src/slides/02-why-now.astro"
 ---
 import Slide from "suraido/components/Slide.astro";
 ---
@@ -24,7 +24,7 @@ import Slide from "suraido/components/Slide.astro";
 `Columns` · `Grid` · `Card` · `Callout` · `Stat` · `Quote` · `Badge` · `List` and `ListItem` ·
 `Table` · `Figure` · `Image` · `Video` · `Timeline` and `Event` · `CodeBlock`
 
-```astro
+```astro title="src/slides/02-why-now.astro"
 <List reveal>  <!-- reveal steps the items, ordered makes it an <ol> -->
   <ListItem>Items take real markup, <code class="deck-kbd">inline</code> or components</ListItem>
   <ListItem>No HTML strings to escape</ListItem>
@@ -39,7 +39,7 @@ opt-in line `numbers`.
 Wrap content in `Steps` and `Step` to reveal it one press at a time. The right arrow steps through
 fragments before it moves to the next slide.
 
-```astro
+```astro title="src/slides/02-why-now.astro"
 <Steps>
   <Step>First</Step>
   <Step>Then</Step>

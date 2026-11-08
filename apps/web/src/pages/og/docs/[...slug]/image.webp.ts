@@ -19,6 +19,8 @@ export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = ({
     title: page.data.title,
     description: page.data.description,
     site: appName,
+    primaryColor: 'rgba(239,35,60,0.35)',
+    primaryTextColor: '#ef233c',
     format: 'webp',
   });
 };

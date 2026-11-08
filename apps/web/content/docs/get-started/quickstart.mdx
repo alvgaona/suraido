@@ -5,10 +5,10 @@ description: Scaffold a deck, run it and pick a template.
 
 ## Create a deck
 
-```sh
-pnpm create suraido my-deck
+```npm
+npm create suraido@latest my-deck
 cd my-deck
-pnpm dev   # http://localhost:4321
+npm run dev
 ```
 
 This scaffolds an Astro project wired to suraido with a starter deck. Pass `--no-install` or
@@ -25,8 +25,8 @@ The scaffolder asks which template to start from. Pass `--template <name>` to sk
 | `pitch` | `pitch` | Investor pitch. Problem, solution, market, traction, model, team, ask. |
 | `marketing` | `marketing` | Campaign plan. Insight, positioning, pillars, funnel, channels, KPIs. |
 
-```sh
-pnpm create suraido my-pitch --template pitch
+```npm
+npm create suraido@latest my-pitch -- --template pitch
 ```
 
 Each template is an `astro.config.mjs` and a `src/slides/` folder. The copy is placeholder text,

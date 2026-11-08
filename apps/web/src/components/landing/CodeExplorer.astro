@@ -1,0 +1,156 @@
+---
+import { Code } from 'astro:components';
+import { FileCode2 } from 'lucide-react';
+import { codeThemes } from '@/lib/shiki-themes.mjs';
+
+/** A deck's files in a tree beside the code, with numbered notes under it. Tree rows and notes
+    both switch the file. */
+const files = [
+  {
+    path: 'astro.config.mjs',
+    lang: 'js',
+    note: ['One integration', 'Add suraido to Astro and pick a theme and transition. Tailwind and the presenter route come with it.'],
+    code: `// @ts-check
+import { defineConfig } from "astro/config";
+import suraido from "suraido";
+
+export default defineConfig({
+  integrations: [
+    suraido({ theme: "midnight", transition: "slide" }),
+  ],
+});`,
+  },
+  {
+    path: 'src/slides/03-components.astro',
+    lang: 'astro',
+    note: ['Slides are files', 'Each file in src/slides is one slide, in filename order. Compose them from the built-in components.'],
+    code: `---
+import Slide from "suraido/components/Slide.astro";
+import Columns from "suraido/components/Columns.astro";
+import Card from "suraido/components/Card.astro";
+import Callout from "suraido/components/Callout.astro";
+---
+
+<Slide title="Slides are components" notes="Demo the overview.">
+  <div class="deck-eyebrow">Authoring</div>
+  <h1 class="deck-title">Compose with components.</h1>
+  <Columns cols={2} gap={40}>
+    <Card>Build with Card, Callout, Columns, Stat and Quote.</Card>
+    <Callout variant="info">
+      Press O for overview, P for presenter.
+    </Callout>
+  </Columns>
+</Slide>`,
+  },
+  {
+    path: 'src/slides/04-theorems.astro',
+    lang: 'astro',
+    note: ['Maths built in', 'KaTeX renders at build time. Theorems, definitions and proofs number themselves.'],
+    code: `---
+import Slide from "suraido/components/Slide.astro";
+import Math from "suraido/components/Math.astro";
+import Theorem from "suraido/components/Theorem.astro";
+import Proof from "suraido/components/Proof.astro";
+---
+
+<Slide title="Theorems">
+  <h1 class="deck-title">Theorem environments.</h1>
+  <Theorem name="Euclid">There are infinitely many primes.</Theorem>
+  <Proof>
+    Suppose the primes are <Math expr={"p_1, \\\\dots, p_n"} />. Consider
+    <Math display expr={"N = p_1 p_2 \\\\cdots p_n + 1."} />
+  </Proof>
+</Slide>`,
+  },
+  {
+    path: 'src/styles/my-theme.css',
+    lang: 'css',
+    note: ['Your theme', 'A theme is a CSS file on the --deck-* variables. Set both palettes and the deck gets a dark and light toggle.'],
+    code: `/* suraido({ theme: "./src/styles/my-theme.css" }) */
+:root {
+  --deck-bg: #010101;
+  --deck-fg: #dfe5eb;
+  --deck-accent: #ef233c;
+  --deck-font-display: var(--deck-font-mono);
+  --deck-supports-toggle: 1;
+}
+
+:root[data-theme="light"] {
+  --deck-bg: #dfe5eb;
+  --deck-fg: #010101;
+}`,
+  },
+];
+---
+
+<div data-explorer>
+  <div class="grid grid-cols-1 overflow-hidden rounded-md border bg-fd-background md:grid-cols-[280px_minmax(0,1fr)]">
+    <div class="flex flex-col border-b py-2 md:border-e md:border-b-0" role="tablist" aria-label="Deck files">
+      <p class="px-4 pt-1 pb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-fd-muted-foreground">my-deck</p>
+      {
+        files.map((f, i) => (
+          <button
+            type="button"
+            role="tab"
+            data-tab={i}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            class="flex items-center gap-2.5 px-4 py-2 text-start font-mono text-[13px] text-fd-muted-foreground transition-colors hover:text-fd-foreground aria-selected:bg-racing aria-selected:text-white"
+          >
+            <FileCode2 className="size-3.5 shrink-0" />
+            <span class="truncate">{f.path}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="min-w-0">
+      {
+        files.map((f, i) => (
+          <div data-panel={i} hidden={i !== 0} role="tabpanel">
+            <div class="flex h-10 items-center justify-between border-b px-4 font-mono text-xs text-fd-muted-foreground">
+              <span>{f.path}</span>
+              <span>{f.lang}</span>
+            </div>
+            <div class="code-panel min-h-[22rem]">
+              <Code code={f.code} lang={f.lang as 'js'} themes={codeThemes} defaultColor={false} />
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      files.map((f, i) => (
+        <button
+          type="button"
+          data-tab={i}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          class="group flex gap-3 text-start text-fd-muted-foreground transition-colors hover:text-fd-foreground aria-selected:text-fd-foreground"
+        >
+          <span class="font-mono text-xs leading-6 group-aria-selected:text-fd-primary">0{i + 1}</span>
+          <span class="flex flex-col gap-1.5">
+            <span class="font-mono text-sm leading-6">{f.note[0]}</span>
+            <span class="text-sm opacity-80">{f.note[1]}</span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  function initExplorers() {
+    for (const root of document.querySelectorAll('[data-explorer]')) {
+      const tabs = root.querySelectorAll('[data-tab]');
+      const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => {
+          const id = tab.getAttribute('data-tab');
+          for (const t of tabs) t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === id));
+          for (const p of panels) p.hidden = p.dataset.panel !== id;
+        });
+      }
+    }
+  }
+  document.addEventListener('astro:page-load', initExplorers);
+</script>

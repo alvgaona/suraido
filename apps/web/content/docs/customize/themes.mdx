@@ -13,7 +13,7 @@ description: Built-in themes, your own CSS file, and dark and light in one deck.
 | `pitch` | Crisp light, safe on projectors. |
 | `marketing` | Violet dark. |
 
-```js
+```js title="astro.config.mjs"
 suraido({ theme: "light" })
 ```
 
@@ -30,7 +30,7 @@ A theme is a CSS file that sets the `--deck-*` variables. Pass its path, relativ
 }
 ```
 
-```js
+```js title="astro.config.mjs"
 suraido({ theme: "./my-theme.css" })
 ```
 
@@ -41,7 +41,7 @@ The built-in themes in `suraido/themes/` list every variable.
 Define both palettes in one file and set `--deck-supports-toggle: 1`. suraido then shows a toggle
 (also the `T` key), follows the OS preference and remembers the choice.
 
-```css
+```css title="my-theme.css"
 :root {
   --deck-bg: #101010; /* dark palette */
   --deck-supports-toggle: 1;

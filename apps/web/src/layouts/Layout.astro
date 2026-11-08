@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
+import { appName } from '@/lib/shared';
 
 interface Props {
   title: string;
@@ -9,6 +10,8 @@ interface Props {
 }
 
 const { title, description, image } = Astro.props;
+// every tab reads "Page · suraido", pages that already carry the name keep their title
+const fullTitle = title.includes(appName) ? title : `${title} · ${appName}`;
 ---
 
 <html lang="en" transition:animate="none">
@@ -16,9 +19,13 @@ const { title, description, image } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:site_name" content={appName} />
     {description && <meta name="description" content={description} />}
+    {description && <meta property="og:description" content={description} />}
     {image && <meta property="og:image" content={image} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
     <ClientRouter />
   </head>
   <body class="flex flex-col min-h-screen">

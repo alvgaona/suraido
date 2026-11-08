@@ -1,0 +1,19 @@
+---
+/** A captioned frame around a demo, like a figure in a paper. */
+interface Props {
+  caption: string;
+  class?: string;
+  inner?: string;
+}
+const { caption, class: cls = '', inner = '' } = Astro.props;
+---
+
+<figure class:list={['rounded-md border bg-fd-muted/40 p-2 md:p-3', cls]}>
+  <figcaption class="relative flex items-center justify-center pb-2 font-mono text-[11px] text-fd-muted-foreground md:pb-3">
+    {caption}
+    <span aria-hidden="true" class="absolute end-1 size-2.5 rounded-full border border-fd-muted-foreground/50"></span>
+  </figcaption>
+  <div class:list={['overflow-hidden rounded-sm border bg-fd-background', inner]}>
+    <slot />
+  </div>
+</figure>
