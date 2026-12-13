@@ -2,7 +2,7 @@
 // navigation, fragments, overview grid, native-resolution portals, and
 // presenter sync (BroadcastChannel). All same-document — no iframes for slides.
 import { width as BASE_W } from "virtual:suraido/options";
-import { type DeckController, DECK_READY, OPEN_PALETTE } from "./deck-api";
+import { type DeckController, DECK_READY } from "./deck-api";
 
 // Nominal 16:9 height for the design width; the live height is fluid (see fit).
 const BASE_H = Math.round((BASE_W * 9) / 16);
@@ -19,7 +19,6 @@ export function initDeck(): void {
   const progress = document.getElementById("deck-progress");
   const pageno = document.getElementById("deck-pageno");
   const overview = document.getElementById("deck-overview");
-  const titleEl = document.querySelector<HTMLElement>("#deck-chrome .deck-chrome-title");
   const liveEl = document.getElementById("deck-live");
   const slides = Array.from(document.querySelectorAll<HTMLElement>(".deck-slide"));
   if (!canvas || slides.length === 0) return;
@@ -60,24 +59,17 @@ export function initDeck(): void {
 
   // ── Theme (dark / light) ────────────────────────────────────────────
   // Applies a stored or system theme, and — only if the active theme opts in
-  // via `--deck-supports-toggle` — wires the chrome toggle + `T` key.
+  // via `--deck-supports-toggle` — enables the `T` key and palette command.
   function initTheme(): (() => void) | null {
     const root = document.documentElement;
     const stored = (() => { try { return localStorage.getItem("deck-theme"); } catch { return null; } })();
     const system = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     root.dataset.theme = stored === "light" || stored === "dark" ? stored : system;
-    const btn = document.getElementById("deck-theme-toggle");
-    const paint = () => { if (btn) btn.textContent = root.dataset.theme === "light" ? "☾" : "☀"; };
-    paint();
     if (!getComputedStyle(root).getPropertyValue("--deck-supports-toggle").trim()) return null;
-    document.body.classList.add("deck-has-toggle");
-    const toggle = () => {
+    return () => {
       root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
       try { localStorage.setItem("deck-theme", root.dataset.theme); } catch { /* ignore */ }
-      paint();
     };
-    btn?.addEventListener("click", toggle);
-    return toggle;
   }
 
   // ── Scaling ─────────────────────────────────────────────────────────
@@ -159,7 +151,6 @@ export function initDeck(): void {
     slides.forEach((el, i) => el.classList.toggle("is-active", i === current));
     const slide = slides[current]!;
     fitContent(slide);
-    if (titleEl) titleEl.textContent = slide.dataset.title ?? "";
     if (progress) {
       const pct = ((current + 1) / slides.length) * 100;
       progress.style.width = `${pct}%`;
@@ -318,9 +309,8 @@ export function initDeck(): void {
   } as DeckController;
   window.__suraidoDeck = controller;
   window.dispatchEvent(new Event(DECK_READY));
-  document.getElementById("deck-cmdk-open")?.addEventListener("click", () => window.dispatchEvent(new Event(OPEN_PALETTE)));
 
-  // ── Keyboard + chrome (skipped in passive preview mode) ────────────
+  // ── Keyboard (skipped in passive preview mode) ────────────
   if (!preview) window.addEventListener("keydown", (e) => {
     // The palette (a React island) owns the keyboard while open, and ⌘K itself.
     if (paletteOpen) return;
@@ -343,16 +333,6 @@ export function initDeck(): void {
     const n = parseInt(location.hash.slice(1), 10);
     if (!Number.isNaN(n)) go(n - 1);
   });
-  let hideTimer: ReturnType<typeof setTimeout> | undefined;
-  window.addEventListener("mousemove", () => {
-    document.body.classList.add("deck-show-chrome");
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => document.body.classList.remove("deck-show-chrome"), 2200);
-  });
-
-  document.querySelector("[data-next]")?.addEventListener("click", () => next());
-  document.querySelector("[data-prev]")?.addEventListener("click", () => prev());
-
   // ── Boot ────────────────────────────────────────────────────────────
   toggleTheme = initTheme();
   const start = parseInt(location.hash.slice(1), 10);

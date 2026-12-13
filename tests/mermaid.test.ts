@@ -53,7 +53,7 @@ test("re-renders with the new palette when the theme flips", async () => {
   const before = await nodeFill(page);
   assert.ok(before);
 
-  await page.click("#deck-theme-toggle");
+  await page.keyboard.press("t");
   // The MutationObserver re-renders the diagram; wait for the paint to change.
   await page.waitForFunction(
     (prev) => {

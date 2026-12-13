@@ -83,8 +83,8 @@ A custom theme is just a CSS file setting the variable contract:
 }
 ```
 
-**Dark / light in one deck.** Define both palettes in one file and opt into the chrome's toggle with
-`--deck-supports-toggle: 1`. suraido then shows a toggle (also the `T` key), follows the OS preference, and
+**Dark / light in one deck.** Define both palettes in one file and opt into toggling with
+`--deck-supports-toggle: 1`. suraido then lets you flip it with the `T` key or the ⌘K palette, follows the OS preference, and
 remembers the choice:
 
 ```css

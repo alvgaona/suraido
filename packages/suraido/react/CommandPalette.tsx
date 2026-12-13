@@ -86,7 +86,7 @@ export default function CommandPalette() {
   const controller = useController();
   const [open, setOpen] = useState(false);
 
-  // ⌘K / Ctrl-K toggles; the chrome button opens via a custom event.
+  // ⌘K / Ctrl-K toggles; OPEN_PALETTE opens it from custom UI.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

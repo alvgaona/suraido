@@ -126,29 +126,6 @@ html, body, #deck-stage, #deck-canvas, .slide-root {
   position: fixed; top: 0; left: 0; height: 2px; width: 0;
   background: var(--deck-accent); transition: width 0.3s ease; z-index: 11;
 }
-#deck-chrome {
-  position: fixed; left: 0; right: 0; bottom: 0;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; padding: 14px 22px;
-  color: var(--deck-muted); font-size: 13px; letter-spacing: 0.5px;
-  background: linear-gradient(to top, color-mix(in oklab, var(--deck-bg) 88%, transparent), transparent);
-  opacity: 0; transition: opacity 0.35s ease; z-index: 10; user-select: none;
-}
-body.deck-show-chrome #deck-chrome, #deck-chrome:hover { opacity: 1; }
-#deck-chrome .deck-nav { display: flex; gap: 8px; }
-#deck-chrome button {
-  appearance: none; border: 1px solid var(--deck-line-strong);
-  background: color-mix(in oklab, var(--deck-fg) 5%, transparent); color: var(--deck-fg);
-  min-width: 34px; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 15px; cursor: pointer; line-height: 1;
-  display: inline-flex; align-items: center; justify-content: center;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-#deck-chrome button:hover { background: color-mix(in oklab, var(--deck-fg) 12%, transparent); border-color: var(--deck-accent); }
-#deck-cmdk-open { font: 600 12px/1 var(--deck-font-mono); letter-spacing: 0.5px; color: var(--deck-muted); }
-#deck-chrome .deck-chrome-title { flex: 1; text-align: center; font-size: 13px; color: var(--deck-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Theme toggle — hidden unless the active theme opts in (deck-has-toggle). */
-#deck-theme-toggle { display: none; font-size: 16px; }
-body.deck-has-toggle #deck-theme-toggle { display: inline-flex; }
 #deck-pageno {
   position: absolute; right: 66px; bottom: 26px;
   color: var(--deck-faint); font: 600 16px/1 var(--deck-font-mono); letter-spacing: 2px; z-index: 15;

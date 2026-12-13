@@ -22,7 +22,7 @@
 
   /* Fraunces (the serif slot) drives large headings. */
   --deck-font-display: var(--deck-font-serif);
-  /* Opt this deck into the chrome's dark/light toggle. */
+  /* Opt this deck into the dark/light toggle (T key, ⌘K palette). */
   --deck-supports-toggle: 1;
 }
 
