@@ -1,0 +1,23 @@
+---
+import Slide from "suraido/components/Slide.astro";
+import Columns from "suraido/components/Columns.astro";
+import Mermaid from "suraido/components/Mermaid.astro";
+import List from "suraido/components/List.astro";
+import ListItem from "suraido/components/ListItem.astro";
+import pipeline from "../../diagrams/pipeline.mmd?raw";
+---
+
+<Slide title="Diagramas">
+  <div class="deck-eyebrow" style="margin-bottom: 24px">Diagramas</div>
+  <h1 class="deck-title">Mermaid, con el tema aplicado.</h1>
+  <div style="margin-top: 44px">
+    <Columns cols={2} gap={64} align="center">
+      <Mermaid chart={pipeline} caption="en su propio archivo .mmd" />
+      <List reveal>
+        <ListItem>Los diagramas viven en archivos <code class="deck-kbd">.mmd</code> con soporte del editor</ListItem>
+        <ListItem>Los colores salen de la paleta <code class="deck-kbd">--deck-*</code></ListItem>
+        <ListItem>Se vuelven a dibujar al cambiar entre oscuro y claro</ListItem>
+      </List>
+    </Columns>
+  </div>
+</Slide>

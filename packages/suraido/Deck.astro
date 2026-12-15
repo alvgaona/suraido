@@ -6,11 +6,13 @@ import DeckLayout from "./DeckLayout.astro";
 interface Props {
   title?: string;
   slides?: unknown[];
+  lang?: string;
+  languages?: Record<string, string>;
 }
-const { title, slides = [] } = Astro.props;
+const { title, slides = [], lang, languages } = Astro.props;
 ---
 
-<DeckLayout title={title}>
+<DeckLayout title={title} lang={lang} languages={languages}>
   <slot name="head" slot="head" />
   {slides.map((Slide: any) => <Slide />)}
 </DeckLayout>

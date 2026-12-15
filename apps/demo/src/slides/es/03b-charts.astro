@@ -1,0 +1,32 @@
+---
+import Slide from "suraido/components/Slide.astro";
+import Columns from "suraido/components/Columns.astro";
+import Timeline from "suraido/components/Timeline.astro";
+import Event from "suraido/components/Event.astro";
+import { BarChart } from "suraido/react";
+---
+
+<Slide title="Gráficos y líneas de tiempo">
+  <div class="deck-eyebrow" style="margin-bottom: 24px">Datos</div>
+  <h1 class="deck-title">Gráficos y líneas de tiempo.</h1>
+  <div style="margin-top: 44px">
+    <Columns cols={2} gap={72} align="center">
+      <BarChart
+        client:only="react"
+        x="label"
+        series={[{ key: "value", label: "Porcentaje" }]}
+        data={[
+          { label: "Estático", value: 100 },
+          { label: "Islas", value: 42 },
+          { label: "Runtime", value: 8 },
+        ]}
+        height={420}
+      />
+      <Timeline>
+        <Event date="v0.1" title="Núcleo">Runtime y biblioteca de componentes.</Event>
+        <Event date="v0.2" title="Opciones">Temas y opciones de la integración.</Event>
+        <Event date="próximo" title="Más">Gráficos con Recharts, más componentes.</Event>
+      </Timeline>
+    </Columns>
+  </div>
+</Slide>

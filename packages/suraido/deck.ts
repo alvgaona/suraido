@@ -286,7 +286,11 @@ export function initDeck(): void {
     };
   }
   function openPresenter() {
-    window.open(`presenter/${location.hash}`, "deck-presenter", "popup,width=1280,height=800");
+    // One /presenter route serves every deck page (/, /es/, …), so tell it which deck it follows.
+    const url = new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}presenter/`, location.origin);
+    url.searchParams.set("deck", location.pathname);
+    url.hash = location.hash;
+    window.open(url, "deck-presenter", "popup,width=1280,height=800");
   }
   function toggleFullscreen() {
     if (document.fullscreenElement) void document.exitFullscreen();
@@ -298,6 +302,20 @@ export function initDeck(): void {
   // publishes a controller it can drive and a flag to make the keyboard inert
   // while it is open. Keeping the palette in React lets it ride the real cmdk
   // engine; keeping deck state here keeps a single source of truth.
+  // Languages come from the <link rel="alternate" hreflang> tags the `languages` prop renders.
+  const alternates = [...document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')];
+  const currentLang = document.documentElement.lang.toLowerCase();
+  const languageName = (code: string) => {
+    let name = code;
+    try { name = new Intl.DisplayNames([code], { type: "language" }).of(code) ?? code; } catch { /* unknown code */ }
+    return name.charAt(0).toLocaleUpperCase(code) + name.slice(1);
+  };
+  function setLanguage(code: string) {
+    const link = alternates.find((l) => l.hreflang.toLowerCase() === code.toLowerCase());
+    // Translations keep the slide order, so stay on the same slide number.
+    if (link) location.href = new URL(location.hash, link.href).href;
+  }
+
   let paletteOpen = false;
   const controller: DeckController = {
     next, prev,
@@ -308,6 +326,10 @@ export function initDeck(): void {
     presenter: openPresenter,
     fullscreen: toggleFullscreen,
     get toggleTheme() { return toggleTheme; },
+    languages: () => alternates.map((l) => ({
+      code: l.hreflang, name: languageName(l.hreflang), current: l.hreflang.toLowerCase() === currentLang,
+    })),
+    setLanguage,
     slides: () => slides.map((sl, i) => ({ index: i, title: sl.dataset.title ?? "", page: numberOf.get(i) ?? null })),
     setPaletteOpen: (open) => {
       paletteOpen = open;

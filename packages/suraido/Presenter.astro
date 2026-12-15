@@ -45,8 +45,17 @@ import "./styles/global.css";
       const clockEl = document.querySelector<HTMLElement>("[data-clock]")!;
 
       // Passive deck previews (?preview → no sync/keyboard in the iframe).
-      // The deck lives one level up from /presenter/ (robust to a base path).
-      const deckBase = new URL("..", location.href).href;
+      // The deck that opened us passes its path in ?deck=. Same origin only, so the
+      // page can't be pointed at another site. Without it, the deck is one level up.
+      function deckUrl() {
+        const param = new URLSearchParams(location.search).get("deck");
+        try {
+          const url = param ? new URL(param, location.origin) : null;
+          if (url?.origin === location.origin) return url.href;
+        } catch { /* fall through */ }
+        return new URL("..", location.href).href;
+      }
+      const deckBase = deckUrl();
       const preview = (n: number) => `${deckBase}?preview#${n}`;
       const sync = new BroadcastChannel(SYNC);
       let total = 1;
