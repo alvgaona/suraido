@@ -1,0 +1,26 @@
+---
+import CodeBlock from "suraido/components/CodeBlock.astro";
+import Slide from "suraido/components/Slide.astro";
+import Columns from "suraido/components/Columns.astro";
+import Callout from "suraido/components/Callout.astro";
+
+const configSample = `import suraido from "suraido";
+export default defineConfig({
+  integrations: [suraido()],
+});`;
+---
+
+<Slide title="Componentes">
+  <div class="deck-eyebrow" style="margin-bottom: 24px">Componentes</div>
+  <h1 class="deck-title">Avisos, tarjetas, código.</h1>
+  <div style="margin-top: 48px">
+    <Columns cols={2} gap={72}>
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <Callout variant="info"><Fragment slot="mark">i</Fragment>Componentes <code class="deck-kbd">.astro</code> de verdad.</Callout>
+        <Callout variant="success"><Fragment slot="mark">✓</Fragment>Se generan como HTML estático al compilar.</Callout>
+        <Callout variant="warn"><Fragment slot="mark">!</Fragment>Escalados para 1920×1080.</Callout>
+      </div>
+      <CodeBlock code={configSample} lang="ts" numbers title="astro.config.mjs" />
+    </Columns>
+  </div>
+</Slide>

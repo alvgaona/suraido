@@ -1,0 +1,13 @@
+---
+import Slide from "suraido/components/Slide.astro";
+import Portal from "suraido/components/Portal.astro";
+---
+
+<Slide title="Visor en vivo" notes="Los portales incrustan cualquier URL a resolución nativa sobre la diapositiva escalada.">
+  <Portal
+    label="Portal"
+    title="Incrustaciones a resolución nativa"
+    src="https://app.rerun.io/version/0.34.1/index.html?url=https://app.rerun.io/version/0.34.1/examples/dna.rrd"
+    caption="Un iframe real posicionado sobre la diapositiva, nítido y nunca afectado por la escala."
+  />
+</Slide>

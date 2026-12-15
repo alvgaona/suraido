@@ -1,0 +1,32 @@
+---
+import Slide from "suraido/components/Slide.astro";
+import Columns from "suraido/components/Columns.astro";
+import Math from "suraido/components/Math.astro";
+import Theorem from "suraido/components/Theorem.astro";
+import Definition from "suraido/components/Definition.astro";
+import Proof from "suraido/components/Proof.astro";
+---
+
+<Slide title="Teoremas">
+  <div class="deck-eyebrow" style="margin-bottom: 24px">Matemática</div>
+  <h1 class="deck-title">Entornos de teoremas.</h1>
+  <div style="margin-top: 40px">
+    <Columns cols={2} gap={56}>
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <Definition name="Primo">
+          Un entero <Math expr={"p > 1"} /> es primo si sus únicos divisores positivos
+          son <Math expr={"1"} /> y <Math expr={"p"} />.
+        </Definition>
+        <Theorem name="Euclides">
+          Hay infinitos números primos.
+        </Theorem>
+      </div>
+      <Proof>
+        Supongamos que los primos son <Math expr={"p_1, \\dots, p_n"} />. Consideremos
+        <Math display expr={"N = p_1 p_2 \\cdots p_n + 1."} />
+        Ningún <Math expr={"p_i"} /> divide a <Math expr={"N"} />, así que <Math expr={"N"} /> tiene un factor primo
+        fuera de la lista, lo cual es una contradicción.
+      </Proof>
+    </Columns>
+  </div>
+</Slide>

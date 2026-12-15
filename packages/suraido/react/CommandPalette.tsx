@@ -115,6 +115,17 @@ export default function CommandPalette() {
   };
 
   const showTheme = !!controller?.toggleTheme;
+  // A Language group only when the deck comes in more than one.
+  const languages = controller?.languages() ?? [];
+  const LANGUAGE: Cmd[] = languages.length > 1
+    ? languages.map((l) => ({
+        id: `lang-${l.code}`,
+        label: l.name,
+        hint: l.current ? "current" : l.code.toUpperCase(),
+        keywords: ["language", "idioma", "langue", "sprache", l.code],
+        run: (c) => c.setLanguage(l.code),
+      }))
+    : [];
 
   return (
     <CommandDialog
@@ -157,6 +168,13 @@ export default function CommandPalette() {
               ))}
               {showTheme && <Row cmd={THEME} onRun={run} />}
             </CommandGroup>
+            {LANGUAGE.length > 0 && (
+              <CommandGroup className="deck-cmdk__group" heading="Language">
+                {LANGUAGE.map((c) => (
+                  <Row key={c.id} cmd={c} onRun={run} />
+                ))}
+              </CommandGroup>
+            )}
           </CommandList>
         </ScrollArea.Viewport>
         <ScrollArea.Scrollbar className="deck-cmdk-bar" orientation="vertical">

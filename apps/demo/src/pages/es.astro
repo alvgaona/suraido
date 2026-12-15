@@ -1,0 +1,10 @@
+---
+import "../styles/slides.css";
+import Deck from "suraido/Deck.astro";
+import { collectSlides } from "suraido/slides";
+
+// The Spanish deck: same components, its own slides in src/slides/es/, served at /es/.
+const slides = collectSlides(import.meta.glob("../slides/es/*.astro", { eager: true }));
+---
+
+<Deck title="suraido" lang="es" languages={{ en: "/", es: "/es/" }} slides={slides} />

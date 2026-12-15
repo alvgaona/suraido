@@ -1,0 +1,30 @@
+---
+import Slide from "suraido/components/Slide.astro";
+import Columns from "suraido/components/Columns.astro";
+import List from "suraido/components/List.astro";
+import ListItem from "suraido/components/ListItem.astro";
+import Table from "suraido/components/Table.astro";
+---
+
+<Slide title="Listas y tablas">
+  <div class="deck-eyebrow" style="margin-bottom: 24px">Contenido</div>
+  <h1 class="deck-title">Listas y tablas.</h1>
+  <div style="margin-top: 48px">
+    <Columns cols={2} gap={64}>
+      <List>
+        <ListItem>Una lista con marcadores de acento</ListItem>
+        <ListItem>Los elementos admiten marcado <code class="deck-kbd">inline</code></ListItem>
+        <ListItem>Pasa <code class="deck-kbd">reveal</code> para mostrarlos de a uno</ListItem>
+      </List>
+      <Table>
+        <thead><tr><th>Componente</th><th>Tipo</th></tr></thead>
+        <tbody>
+          <tr><td>List</td><td>contenido</td></tr>
+          <tr><td>Table</td><td>contenido</td></tr>
+          <tr><td>Chart</td><td>datos</td></tr>
+          <tr><td>Timeline</td><td>datos</td></tr>
+        </tbody>
+      </Table>
+    </Columns>
+  </div>
+</Slide>

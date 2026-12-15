@@ -1,6 +1,7 @@
 // Export the built deck to PDF: serve dist/, drive headless Chromium over each
 // slide (via the single-page hash runtime), screenshot at 1920×1080, assemble
 // with pdf-lib. Run `astro build` first (the `export` npm script does both).
+// Pass a deck path to export another page: `pnpm export es` writes deck-es.pdf.
 import { chromium } from "playwright";
 import { PDFDocument } from "pdf-lib";
 import { readFile, writeFile } from "node:fs/promises";
@@ -9,7 +10,8 @@ import type { AddressInfo } from "node:net";
 import { extname, join, resolve } from "node:path";
 
 const dist = resolve("dist");
-const outPdf = resolve("deck.pdf");
+const deck = (process.argv[2] ?? "").replace(/^\/+|\/+$/g, "");
+const outPdf = resolve(deck ? `deck-${deck.replaceAll("/", "-")}.pdf` : "deck.pdf");
 const W = 1920;
 const H = 1080;
 const TYPES: Record<string, string> = {
@@ -37,7 +39,7 @@ const base = `http://localhost:${(server.address() as AddressInfo).port}`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
-await page.goto(`${base}/#1`, { waitUntil: "networkidle" });
+await page.goto(`${base}/${deck ? `${deck}/` : ""}#1`, { waitUntil: "networkidle" });
 const count = await page.evaluate(() => document.querySelectorAll(".deck-slide").length);
 
 const pdf = await PDFDocument.create();

@@ -5,16 +5,21 @@ import { transition } from "virtual:suraido/options";
 import CommandPalette from "./react/CommandPalette";
 interface Props {
   title?: string;
+  /** The deck's language, for `<html lang>`. */
+  lang?: string;
+  /** Every language this deck comes in, code → page URL, e.g. `{ en: "/", es: "/es/" }`. */
+  languages?: Record<string, string>;
 }
-const { title = "Deck" } = Astro.props;
+const { title = "Deck", lang = "en", languages = {} } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    {Object.entries(languages).map(([code, href]) => <link rel="alternate" hreflang={code} href={href} />)}
     <slot name="head" />
   </head>
   <body>

@@ -25,7 +25,7 @@ export interface Harness {
   origin: string;
   browser: Browser;
   /** Open the deck at a slide (1-based) in a viewport, ready to assert on. */
-  open(opts: { width: number; height: number; slide?: number; colorScheme?: "light" | "dark" }): Promise<Page>;
+  open(opts: { width: number; height: number; slide?: number; colorScheme?: "light" | "dark"; path?: string }): Promise<Page>;
   stop(): Promise<void>;
 }
 
@@ -53,14 +53,14 @@ export async function startHarness(): Promise<Harness> {
   return {
     origin,
     browser,
-    async open({ width, height, slide = 1, colorScheme }) {
+    async open({ width, height, slide = 1, colorScheme, path = "/" }) {
       const page = await browser.newPage({ viewport: { width, height }, colorScheme });
       // Keep runs hermetic + fast: the deck's own assets are same-origin, so
       // anything else (sample image/video CDNs) is blocked rather than fetched.
       await page.route("**/*", (route) =>
         route.request().url().startsWith(origin) ? route.continue() : route.abort(),
       );
-      await page.goto(`${origin}/#${slide}`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${origin}${path}#${slide}`, { waitUntil: "domcontentloaded" });
       await waitReady(page);
       return page;
     },

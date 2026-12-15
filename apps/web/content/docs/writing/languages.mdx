@@ -1,0 +1,71 @@
+---
+title: Languages
+description: The same talk in more than one language, one page per language.
+---
+
+A deck can have one page per language. Each page collects its own slides and sets its own
+`lang`, and the presenter view follows whichever page opened it.
+
+## Lay out the slides
+
+Keep the main language in `src/slides/` and put each translation in a folder of its own.
+
+<Files>
+  <Folder name="src" defaultOpen>
+    <Folder name="pages" defaultOpen>
+      <File name="index.astro" />
+      <File name="es.astro" />
+    </Folder>
+    <Folder name="slides" defaultOpen>
+      <Folder name="es" defaultOpen>
+        <File name="01-cover.astro" />
+        <File name="02-intro.astro" />
+      </Folder>
+      <File name="01-cover.astro" />
+      <File name="02-intro.astro" />
+    </Folder>
+  </Folder>
+</Files>
+
+The glob in `index.astro` only matches files directly in `src/slides/`, so the `es` folder stays
+out of the English deck. Components in `src/components/` are shared by both.
+
+## Add a page per language
+
+```astro title="src/pages/es.astro"
+---
+import "../styles/slides.css";
+import Deck from "suraido/Deck.astro";
+import { collectSlides } from "suraido/slides";
+const slides = collectSlides(import.meta.glob("../slides/es/*.astro", { eager: true }));
+---
+<Deck title="Mi charla" lang="es" languages={{ en: "/", es: "/es/" }} slides={slides} />
+```
+
+The English deck stays at `/` and the Spanish one is served at `/es/`. Pass `lang` on
+`DeckLayout` too if you write a deck in one file. It defaults to `en`.
+
+## Switch languages
+
+Give every page the same `languages` list, language code to page URL. The command palette then
+shows a Language group, and picking one opens that page on the same slide. The list also becomes
+`hreflang` links in the head, so search engines know the pages are translations of each other.
+
+```astro title="src/pages/index.astro"
+<Deck title="My talk" languages={{ en: "/", es: "/es/" }} slides={slides} />
+```
+
+Each language is listed by its own name, such as English or Español. Type its code or the word
+language to find it.
+
+## Present and export
+
+Press `P` on either page and the presenter view shows that page's slides and notes. To export a
+translation, pass its path to the export script.
+
+```sh title="Terminal"
+pnpm export es   # writes deck-es.pdf
+```
+
+Apart from the language names, the controls of the deck itself, such as the command palette and the
+overview, stay in English.
